@@ -1,14 +1,20 @@
+import dotenv from "dotenv";
+
+dotenv.config();
+
+console.log("ENV TESTE:", process.env.DATABASE_URL);
+
+
 import express from "express";
 import cors from "cors";
-import dotenv from "dotenv";
-dotenv.config();
+
 import userRoutes from "./routes/users.routes"; 
 import productRoutes from "./routes/products.routes";
 import movementsRoutes from "./routes/movements.routes";
 import reportsRoutes from "./routes/reports.routes";
 import dashboardRoutes from "./routes/dashboard.routes";
 
-console.log("DATABASE_URL:", process.env.DATABASE_URL);
+
 
 
 
