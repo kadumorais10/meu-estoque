@@ -4,13 +4,17 @@ class DashboardService {
   async summary() {
     const totalProducts = await prisma.product.count();
 
-    const lowStock = await prisma.product.count({
-      where: {
-        quantity: {
-          lt: 5, // depois usamos min_quantity
-        },
+    // Busca produtos onde quantity <= min_quantity
+    const products = await prisma.product.findMany({
+      select: {
+        quantity: true,
+        min_quantity: true,
       },
     });
+
+    const lowStock = products.filter(
+      (p) => p.quantity <= p.min_quantity
+    ).length;
 
     const totalItems = await prisma.product.aggregate({
       _sum: {

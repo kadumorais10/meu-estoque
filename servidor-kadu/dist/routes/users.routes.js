@@ -12,4 +12,6 @@ router.post("/login", UsersController_1.userController.login);
 router.get("/me", auth_middleware_1.authMiddleware, (req, res) => {
     res.json({ user: req.user });
 });
+// Deletar usuário (protegida)
+router.delete("/:id", auth_middleware_1.authMiddleware, UsersController_1.userController.delete);
 exports.default = router;

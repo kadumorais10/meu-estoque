@@ -33,5 +33,12 @@ class UserService {
         const token = (0, generateToken_1.generateToken)(user.id, user.type);
         return { token, user };
     }
+    async deleteUser(id) {
+        const user = await client_1.prisma.user.findUnique({ where: { id } });
+        if (!user)
+            throw new Error("Usuário não encontrado.");
+        await client_1.prisma.user.delete({ where: { id } });
+        return { message: "Usuário deletado com sucesso." };
+    }
 }
 exports.userService = new UserService();

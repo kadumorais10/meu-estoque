@@ -1,5 +1,6 @@
 import { prisma } from "../prisma/client";
 import { MovementType } from "@prisma/client";
+import { notificationService } from "./NotificationService";
 
 class MovementsService {
   async create(
@@ -63,6 +64,9 @@ class MovementsService {
         reason,
       },
     });
+
+    // Verifica se o estoque está baixo e notifica
+    await notificationService.checkLowStock(productId);
 
     return movement;
   }
